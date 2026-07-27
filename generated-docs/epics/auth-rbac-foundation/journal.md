@@ -16,3 +16,7 @@
 
 - A signed-in Visitor who opens the inbox link directly now sees a plain "You don't have access to the inbox" message inside the app (not an error page, and not kicked back to sign-in), while Support Agents and Admins see the inbox as before. The check also holds on direct URL entry and refresh, and the protected content never briefly flashes.
 - Consolidated the session hook to one canonical location; the previous import path still works via a thin forwarding file, so nothing about how sign-in or sessions behave changed.
+
+## Story 4 — Enquiry data model and seed fixtures
+
+- The shared Enquiry record and a spread of realistic sample enquiries (every category, every status, all owned by the seeded Visitor) were set up as part of the project's shared mock data, so the next epics have data to work with. Verified by automated tests; no separate screen.
