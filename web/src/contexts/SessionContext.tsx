@@ -109,7 +109,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
       setUser(current);
     } catch {
-      // 401 / network failure => unauthenticated.
+      // 401 / network failure => unauthenticated. Drop any lingering expiry
+      // deadline so the client-side session state doesn't outlive the session.
+      clearExpiry();
       setUser(null);
     } finally {
       setIsLoading(false);

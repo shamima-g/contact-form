@@ -33,6 +33,15 @@ export function MockProvider({ children }: { children: React.ReactNode }) {
       })
       .then(() => {
         if (active) setReady(true);
+      })
+      .catch((error) => {
+        // If the worker fails to start we must NOT leave the app stuck on a
+        // blank screen (ready never flips true). Fail open: log and render the
+        // children so the app is still usable — requests will fall through to
+        // the real network and hydration settles to signed-out, which is the
+        // correct visible outcome for a broken mock rather than a dead page.
+        console.error('MockProvider: MSW worker failed to start.', error);
+        if (active) setReady(true);
       });
 
     return () => {
