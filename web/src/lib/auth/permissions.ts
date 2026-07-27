@@ -23,3 +23,19 @@ const LANDING_PATH_BY_ROLE: Record<UserRole, string> = {
 export function landingPathForRole(role: UserRole): string {
   return LANDING_PATH_BY_ROLE[role];
 }
+
+/**
+ * Roles admitted into the back-office inbox (project.md §Roles): Support Agent
+ * and Admin see the full enquiry inbox; a Visitor never does.
+ */
+const INBOX_ROLES: readonly UserRole[] = ['support_agent', 'admin'];
+
+/**
+ * Whether a role may enter the back-office inbox. Drives both the action-hiding
+ * nav in the app shell (R3, Story 2) and the route guard's allow-list (Story 3),
+ * so nav visibility and enforcement stay in agreement — hiding the link is a UX
+ * affordance, not the enforcement boundary (BR2).
+ */
+export function canAccessInbox(role: UserRole): boolean {
+  return INBOX_ROLES.includes(role);
+}

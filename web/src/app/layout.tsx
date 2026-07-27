@@ -22,7 +22,7 @@ export default function RootLayout({
         <ToastProvider>
           <MockProvider>
             <SessionProvider>
-              <main className="min-h-screen">{children}</main>
+              <div className="min-h-screen">{children}</div>
             </SessionProvider>
           </MockProvider>
           <ToastContainer />

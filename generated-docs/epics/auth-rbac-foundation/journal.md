@@ -5,3 +5,9 @@
 - Sign-in now works end to end for the three seeded accounts: you land on the contact form as a Visitor, or the inbox as a Support Agent/Admin, and a wrong email or password shows one plain "we could not sign you in" message without saying whether the account exists. You stay signed in across a page refresh.
 - Simulated session expiry is checked in the browser by comparing a stored expiry timestamp against the current time, rather than relying on the session cookie's own lifetime — this is what lets the app correctly re-ask for sign-in once the (simulated) 24-hour session has elapsed.
 - Adjusted the mock-data startup so the app waits for the in-browser mock service to be ready before it checks who is signed in; without this, the very first check on page load could miss the mock and wrongly sign everyone out on each load.
+
+## Story 2 — Authenticated app shell: role-based nav and sign-out
+
+- Turned the root layout's `<main>` wrapper into a plain `<div>` so the new signed-in app shell can own the page's single `<main>` landmark (avoids duplicate-landmark accessibility failures). Sign-in and the home redirect are unaffected.
+- Relocated the placeholder Contact and Inbox pages into the new signed-in app shell so they render with the header nav + sign-out. The public URLs (/contact, /inbox) are unchanged.
+- Navigation now shows only what your role can reach — Visitors don't see an Inbox link; Agents and Admins do — and a Sign Out control is always available. After signing out, pressing Back or re-typing a protected address sends you back to sign-in.

@@ -7,14 +7,15 @@
     "dependsOn": [],
     "introducesSharedSurface": true,
     "unverifiedAssumptions": [
-      "Simulated session lifetime is 24 hours (mirrors the mock BFF cookie max-age). No explicit duration was given in the brief — confirm this is the intended session length."
+      "Simulated session lifetime is 24 hours (mirrors the mock BFF cookie max-age). No explicit duration was given in the brief — confirm this is the intended session length.",
+      "Signed-in nav shows a Visitor a 'Contact' item (their only area) and no Inbox; Agents/Admins see 'Inbox'. The exact nav item set and the brand label are a reasonable interpretation — confirm it reads right."
     ],
     "manualTestResults": []
   },
   "phase": "BUILD",
   "stories": {
     "1": { "status": "complete", "commit": null, "e2eStatus": "deferred", "startedAt": "2026-07-27T07:01:41.631Z", "completedAt": "2026-07-27T07:10:30.000Z" },
-    "2": { "status": "pending", "commit": null, "e2eStatus": "deferred", "startedAt": null, "completedAt": null },
+    "2": { "status": "complete", "commit": null, "e2eStatus": "deferred", "startedAt": "2026-07-27T07:11:00.000Z", "completedAt": "2026-07-27T07:20:00.000Z" },
     "3": { "status": "pending", "commit": null, "e2eStatus": "deferred", "startedAt": null, "completedAt": null },
     "4": { "status": "pending", "commit": null, "e2eStatus": "deferred", "startedAt": null, "completedAt": null }
   },
