@@ -6,7 +6,8 @@
 | Export | Location | Capability |
 |---|---|---|
 | `readScalarParam`, `readArrayParam`, `paginate` | `web/src/mocks/handler-utils.ts` | Shared MSW handler serving mechanics — reading scalar/array query params and slicing a dataset via `limit`/`offset` pagination; composed by every list handler in `web/src/mocks/handlers.ts` |
-| `SessionProvider`, `useSession` | `web/src/lib/auth/session.tsx` | App-wide client session — hydrates the current user from `GET /auth/userinfo`, exposes `{ user, isAuthenticated, isLoading, signIn, signOut }`; the basis for all role-gating, action-hiding, and route guards |
+| `SessionProvider`, `useSession` | `web/src/contexts/SessionContext.tsx` (re-exported from `web/src/lib/auth/session.tsx`) | App-wide client session — hydrates the current user from `GET /auth/userinfo`, exposes `{ user, isAuthenticated, isLoading, signIn, signOut }`; the basis for all role-gating, action-hiding, and route guards |
+| `RouteGuard` | `web/src/components/auth/RouteGuard.tsx` | Route-level RBAC boundary — wraps a page's protected content with `allowedRoles` + `pageLabel`; renders an in-page permission-denied `alert` banner (no route/role internals) in place of the content for a disallowed signed-in role, decided before content paints |
 | `landingPathForRole`, `canAccessInbox` | `web/src/lib/auth/permissions.ts` | Role → route admission rules: landing route per role (Visitor `/contact`; Support Agent & Admin `/inbox`) and inbox access (Agent/Admin only); shared by the sign-in redirect, the app-shell nav's action-hiding, and the route guard |
 | `AppLayout` (`(app)` route-group layout) | `web/src/app/(app)/layout.tsx` | Authenticated app shell every signed-in page renders inside — role-aware nav (action-hiding), sign-out control, session re-gate on navigation, and bfcache guard; place gated pages under `web/src/app/(app)/` |
 

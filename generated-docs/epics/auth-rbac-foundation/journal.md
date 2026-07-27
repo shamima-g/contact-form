@@ -11,3 +11,8 @@
 - Turned the root layout's `<main>` wrapper into a plain `<div>` so the new signed-in app shell can own the page's single `<main>` landmark (avoids duplicate-landmark accessibility failures). Sign-in and the home redirect are unaffected.
 - Relocated the placeholder Contact and Inbox pages into the new signed-in app shell so they render with the header nav + sign-out. The public URLs (/contact, /inbox) are unchanged.
 - Navigation now shows only what your role can reach — Visitors don't see an Inbox link; Agents and Admins do — and a Sign Out control is always available. After signing out, pressing Back or re-typing a protected address sends you back to sign-in.
+
+## Story 3 — Route permission guard with in-page permission-denied banner
+
+- A signed-in Visitor who opens the inbox link directly now sees a plain "You don't have access to the inbox" message inside the app (not an error page, and not kicked back to sign-in), while Support Agents and Admins see the inbox as before. The check also holds on direct URL entry and refresh, and the protected content never briefly flashes.
+- Consolidated the session hook to one canonical location; the previous import path still works via a thin forwarding file, so nothing about how sign-in or sessions behave changed.
