@@ -59,7 +59,15 @@ describe('RouteGuard permission-denied banner', () => {
   // AC-2
   it('names the page in plain language and exposes no route or role internals', () => {
     // A signed-in Visitor is disallowed from the inbox (Agent/Admin only).
-    mockUseSession.mockReturnValue({ user: userInfoFor('visitor') });
+    // The guard only reads `user`; the rest of the session shape is filled so the
+    // mock satisfies the full useSession() return type.
+    mockUseSession.mockReturnValue({
+      user: userInfoFor('visitor'),
+      isAuthenticated: true,
+      isLoading: false,
+      signIn: vi.fn(),
+      signOut: vi.fn(),
+    });
 
     render(
       <RouteGuard allowedRoles={['support_agent', 'admin']} pageLabel="inbox">
