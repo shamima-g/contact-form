@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { ToastProvider } from '@/contexts/ToastContext';
 import { ToastContainer } from '@/components/toast/ToastContainer';
+import { MockProvider } from '@/components/MockProvider';
+import { SessionProvider } from '@/lib/auth/session';
 
 export const metadata: Metadata = {
   title: 'Next.js Application Template',
@@ -18,7 +20,11 @@ export default function RootLayout({
     <html lang="en">
       <body className="antialiased">
         <ToastProvider>
-          <main className="min-h-screen">{children}</main>
+          <MockProvider>
+            <SessionProvider>
+              <main className="min-h-screen">{children}</main>
+            </SessionProvider>
+          </MockProvider>
           <ToastContainer />
         </ToastProvider>
       </body>
