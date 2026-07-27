@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "epic": {
+    "slug": "auth-rbac-foundation",
+    "name": "Sign-in, Roles & Enquiry Data Foundation",
+    "createdAt": "2026-07-27T05:52:01.892Z",
+    "dependsOn": [],
+    "introducesSharedSurface": false,
+    "unverifiedAssumptions": [],
+    "manualTestResults": []
+  },
+  "phase": "PLAN",
+  "stories": {},
+  "halt": null,
+  "lastUpdated": "2026-07-27T05:52:01.892Z"
+}
